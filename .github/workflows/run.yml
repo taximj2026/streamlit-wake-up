@@ -1,0 +1,27 @@
+name: Open Streamlit Daily
+
+on:
+  schedule:
+    # സൗദി സമയം രാവിലെ 6:45 AM-ന് (UTC 3:45 AM) എല്ലാ ദിവസവും പ്രവർത്തിക്കാൻ
+    - cron: '45 3 * * *'
+  workflow_dispatch: # നിങ്ങൾക്ക് എപ്പോൾ വേണമെങ്കിലും നേരിട്ട് റൺ ചെയ്ത് നോക്കാൻ
+
+jobs:
+  run-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Virtual Browser (Playwright)
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      - name: Open Streamlit Website
+        run: python wake.py
